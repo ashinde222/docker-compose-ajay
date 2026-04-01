@@ -1,0 +1,32 @@
+services:
+  mycoffe:
+    image: 'httpd'
+    ports:
+      - '80-85:80'
+    volumes:
+      - './indexes/coffe:/usr/local/apache2/htdocs'
+    networks:
+      - 'myvelocity'
+
+  myecom:
+    image: 'httpd'
+    ports:
+      - '90-95:80'
+    volumes:
+      - './indexes/ecom:/usr/local/apache2/htdocs'
+    networks:
+      - 'myvelocity'
+
+  myclass:
+    image: 'httpd'
+    ports:
+      - '8080-8085:80'
+    volumes:
+      - './indexes/class:/usr/local/apache2/htdocs'
+    networks:
+      - 'myvelocity'
+
+networks:
+  myvelocity:
+    driver: bridge
+
